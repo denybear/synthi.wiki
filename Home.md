@@ -4,7 +4,7 @@ In the case you don't know boocli, please refer to: [boocli wiki](https://github
 
 synthi is a midi file player. It is designed to work side-by-side with boocli, and provides the following functionalities:
 * Based on famous Fluidsynth engine, allowing: Support of midi (.mid) files and of SF2 soundfont files
-* Midi files and SF2 files are stored on PI SD card
+* Midi files and SF2 files are stored on Raspi SD card
 * Supports upto 255 different midi files, upto 15 different SF2 files
 * Headless, no screen required: Midi-driven UI (for example through a midi control surface such as Novation launchpad)
 * Works seamlessly with boocli, as a replacement of an external groovebox: synthi plays the file and sends clock indication to boocli; boocli uses the clock indication to synchronize the loops
