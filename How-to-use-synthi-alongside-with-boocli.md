@@ -14,8 +14,8 @@ There are 2 main zones:
 
 ![](https://github.com/denybear/synthi/blob/main/pictures/Picture1.png)
 
-# 1st row of Leds
-synthi's first row of led form a 8-bit number is used to specify the name of the midi file to be played.
+# 1st row of pads
+synthi's first row of pads form a 8-bit number is used to specify the name of the midi file to be played.
 The 8-bit number is a binary number that can be very easily converted to an hexadecimal number ([here](https://en.wikipedia.org/wiki/Hexadecimal) to learn more about hex). synthi will load the midi file whose filename starts with the specified hexadecimal number.
 8-bit number allow to support upto 255 different midi files (from 00 to FF).
 By default, midi filename 00_* is loaded at synthi's startup.
@@ -30,8 +30,8 @@ As an example:
 * synthi will load the midi song whose filename starts with **6C**. For example: songs/**6C**_mysong.mid
 
 
-# 2nd row of Leds
-synthi's second row of led is in 2 parts:
+# 2nd row of pads
+synthi's second row of pads is divided in 2 parts:
 * left-4 pads form a 4-bit number used to specify the name of the SF2 (soundfont) file to be played.
 * right-4 pads are function pads : volume -/+ and BPM -/+
 
@@ -43,15 +43,15 @@ As an example:
 * User presses the pads so the pattern is: ON / OFF / OFF / ON
 * OFF represents 0, ON represents 1 : this forms binary number 1001
 * binary number 1001 has hexadecimal value of 9
-* therefore hex number which corresponds to 0110 09
+* therefore hex number which corresponds to 0110 is 09
 * synthi will load the SF2 soundfont whose filename starts with **09**. For example: soundfont/**09**_mysoundfont.sf2
 
 
-## function keys
+## Volume and BPM pads
 On the 2nd row, pads 5-6 are volume -/+ pads; pads 7-8 are BPM -/+ pads. They control midi file volume and rhythm (in BPM, beats per minute).
 ### Volume -, Volume +
 * Volume - and Volume + are available anytime during song play.  
-* Volume is for the whole midi song (not per midi channel), by default it is 20%.  
+* Volume applies to the whole midi song (no volume setting per midi channel), by default it is 20%.  
 * Pressing Volume - decreases volume of 10%. Pressing Volume + increases volume of 10%.  
 * When volume is at 100%, Volume + pad is lit. You cannot go above.
 * When volume is at 0%, Volume - pad is lit. You cannot go below.
@@ -65,12 +65,12 @@ On the 2nd row, pads 5-6 are volume -/+ pads; pads 7-8 are BPM -/+ pads. They co
 * When BPM is at its default value (the default BPM of the midi song), both BPM - and BPM + pads are slightly lit.
 
 
-# Song function keys: midi song PLAY and midi song LOAD
+# Song function pads: midi song PLAY and midi song LOAD
 ## Load
-Once user has set the midi filename and SF2 filename he would like to use through the dedicated pads, midi and SF2 songs are not automatically loaded. User has to press the LOAD button for this.
-LOAD button will actually load both files, ie. midi and SF2 soundfont file. In case one of the file does not exist (wrong filename), then the corresponding file is not loaded.
+Once user has set the midi filename and SF2 filename through the dedicated pads, midi and SF2 songs are not actually loaded. User has to press the LOAD button for this.
+LOAD button will actually load both files, ie. midi and SF2 soundfont file, so they can be played by synthi. In case one of the files does not exist (wrong filename), then the corresponding file is not loaded.
 
 ## Play
-* Pressing PLAY starts the playing of the loaded midi file, using the sounds defined in the SF2 soundfont file (pad is lit).
+* Pressing PLAY starts the playing of the loaded midi file, using the sounds defined in the loaded SF2 soundfont file (pad is lit).
 * Pressing PLAY again stops the playing (pad is unlit).
 * Pressing PLAY again rewinds the song is replays it, from the beginning (pad is lit again).
