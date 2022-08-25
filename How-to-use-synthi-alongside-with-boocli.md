@@ -14,124 +14,63 @@ There are 2 main zones:
 
 ![](https://github.com/denybear/synthi/blob/main/pictures/Picture1.png)
 
-# 1st row of Led
+# 1st row of Leds
 synthi's first row of led form a 8-bit number is used to specify the name of the midi file to be played.
-The 8-bit number is a binary number that can be very easily converted to an hexadecimal number ([here](https://en.wikipedia.org/wiki/Hexadecimal) to learn more about hex).
-synthi will load the midi file whose filename starts with the specified hexadecimal number.
+The 8-bit number is a binary number that can be very easily converted to an hexadecimal number ([here](https://en.wikipedia.org/wiki/Hexadecimal) to learn more about hex). synthi will load the midi file whose filename starts with the specified hexadecimal number.
+8-bit number allow to support upto 255 different midi files (from 00 to FF).
+By default, midi filename 00_* is loaded at synthi's startup.
+
+Name selection is done by pressing pads; When pads are lit on, this represents a bit set to 1; when pads are lit off, this represents a 0.
+
+As an example:
+* User presses the pads so the pattern is: OFF / ON / ON / OFF | ON / ON / OFF / OFF
+* OFF represents 0, ON represents 1 : this forms binary number 0110 1100
+* binary number 0110 has hexadecimal value of 6; binary number 1100 has hexadecimal value of C;
+* therefore hex number which corresponds to 0110 1100 is 6C
+* synthi will load the midi song whose filename starts with **6C**. For example: songs/**6C**_mysong.mid
 
 
+# 2nd row of Leds
+synthi's second row of led is in 2 parts:
+* left-4 pads form a 4-bit number used to specify the name of the SF2 (soundfont) file to be played.
+* right-4 pads are function pads : volume -/+ and BPM -/+
 
-Led layout provides you with a visual feedback of boocli's execution. Color and dimming are important here.  
-As for colors:  
-* bar are colored in yellow
-* time signature is either strong green (new bar), or soft red (new beat)
-* record, delete and save, as writing functions, are red
-* play and load are green
-* the rest of the functions are amber  
+## SF2 soundfont file number
+This works similarly as midi file name, except that number for SF2 file is on 4 bit instead of 8 bit. This allows support for 15 different SF2 files (0 to F).
+By default, SF2 filename 00_* is loaded at synthi's startup.
 
-![](https://github.com/denybear/boocli/blob/main/pictures/picture19.png)
-
-As for dimming:
-* led off: function is non-operating
-* led on (strong dimming): function is operating
-* led pending on or pending off (soft dimming): function is about to start or to stop  
-
-![](https://github.com/denybear/boocli/blob/main/pictures/picture18.png)
+As an example:
+* User presses the pads so the pattern is: ON / OFF / OFF / ON
+* OFF represents 0, ON represents 1 : this forms binary number 1001
+* binary number 1001 has hexadecimal value of 9
+* therefore hex number which corresponds to 0110 09
+* synthi will load the SF2 soundfont whose filename starts with **09**. For example: soundfont/**09**_mysoundfont.sf2
 
 
-# Time signature
-This pad changes the time signature. Press this pad to go sequentially from 4/4 to 2/2, 2/4, 3/4, 6/8, 9/8, 12/8 and 5/4, then back to 4/4.  
-You can note how pressing the pad changes the succession of red an green lighting. Indeed, as time signature changes, the count of new beats (soft red) and new bars (strong green) changes.  
-
-![](https://github.com/denybear/boocli/blob/main/pictures/picture3.png)
-
-![](https://github.com/denybear/boocli/blob/main/pictures/picture4.png)
-
-If you are using a groovebox (like I do), you will note that at startup, time signature led indicating beats and bars is not in sync with the groovebox rhythm. This is normal, as boocli as no indication when the groovebox actually starts. To get everything in sync, press the "PLAY" button on your groovebox. This will send a midi message (0xFA) to boocli that will force resynchronization.  
-Also note that if you change tempo (BPM) on the groovebox, boocli should follow the new tempo!  
-
-# Load
-This pad allows to load loops from the disk (from a file called boocli.sav). Pressing this pad anytime will load previously saved tracks. This means the current tracks are overwritten by saved tracks. If a saved track does not exist (because it was empty when saved), then current track is kept (not overwritten). Pad turns strong green to indicate loading in progress.  
-
-# Save
-This pad allows to save loops on the disk (in a file called boocli.sav). Pressing this pad anytime will save the active, ie. non-empty tracks. Pad turns strong red to indicate saving in progress.  
-
-# Track functions
-## Mode
-2 modes are possible:  
-* BBT (bar-beat-tick) mode, when mode led is OFF: in this mode, record, play and delete are controlled by change of bars. Said differently, if you press RECORD at a point in time, record will actually start only at the next change of bar. Same for PLAY and DELETE. Similarly, when recording, pressing RECORD key will stop the recording at the next change of bar. All this in sync with the midi clock of the groovebox.  
-* free mode, when led is ON: like any standard looper, you start and end your playing and recording whenever you want, without any sync with the midi clock.  
-
-![](https://github.com/denybear/boocli/blob/main/pictures/picture13.png)
+## function keys
+On the 2nd row, pads 5-6 are volume -/+ pads; pads 7-8 are BPM -/+ pads. They control midi file volume and rhythm (in BPM, beats per minute).
+### Volume -, Volume +
+* Volume - and Volume + are available anytime during song play.  
+* Volume is for the whole midi song (not per midi channel), by default it is 20%.  
+* Pressing Volume - decreases volume of 10%. Pressing Volume + increases volume of 10%.  
+* When volume is at 100%, Volume + pad is lit. You cannot go above.
+* When volume is at 0%, Volume - pad is lit. You cannot go below.
+* When volume is at its default value (20%), both Volume - and Volume + pads are slightly lit.
 
 
-## Record
-Record benefits from mode parameter described previously.  
-In BBT mode, pressing RECORD will trigger a record-pending event, and led will be soft red.  
-
-![](https://github.com/denybear/boocli/blob/main/pictures/picture7.png)
-  
-
-Record is pending the next bar change. When bar change occurs, led turns to strong red and record actually starts.  
-
-![](https://github.com/denybear/boocli/blob/main/pictures/picture8.png)
+### BPM -, BPM +
+* BPM - and BPM + are available anytime during song play.  
+* BPM is by default set to the standard BPM of the song.  
+* Pressing BPM - decreases BPM of 2 beats per minute. Pressing BPM + increases BPM of 2 beats per minute.  
+* When BPM is at its default value (the default BPM of the midi song), both BPM - and BPM + pads are slightly lit.
 
 
-To stop recording, there are 2 possibilities:
-* Either no number of bars has been selected: recording carries on until RECORD key is pressed again. Note that in BBT mode, pressing RECORD again will stop the recording at the next bar change  
-* Or a number of bars to be recorded has been selected in the "bar" zone of the UI (midi control surface): in BBT mode, RECORD will stop automatically when the right number of bars is reached  
-  
-Note that when Record stops, Play starts automatically!  
+# Song function keys: midi song PLAY and midi song LOAD
+## Load
+Once user has set the midi filename and SF2 filename he would like to use through the dedicated pads, midi and SF2 songs are not automatically loaded. User has to press the LOAD button for this.
+LOAD button will actually load both files, ie. midi and SF2 soundfont file. In case one of the file does not exist (wrong filename), then the corresponding file is not loaded.
 
 ## Play
-Play benefits from mode parameter described previously.  
-In BBT mode, pressing PLAY will trigger a record-pending event, and led will be soft green.  
-
-![](https://github.com/denybear/boocli/blob/main/pictures/picture5.png)
-
-
-Play is pending the next bar change. When bar change occurs, led turns to strong green and play actually starts.  
-
-![](https://github.com/denybear/boocli/blob/main/pictures/picture6.png)
-
-
-To stop playing: playing carries on and automatically loops until PLAY key is pressed again. Note that in BBT mode, pressing PLAY again will stop the playing at the next bar change.  
-
-## Delete
-Delete erases a full track. It works in both free and BBT modes.   
-
-![](https://github.com/denybear/boocli/blob/main/pictures/picture14.png)
-![](https://github.com/denybear/boocli/blob/main/pictures/picture15.png)
-
-## Mute, Solo
-Mute and Solo are available anytime, and are not BBT-dependant.  
-
-![](https://github.com/denybear/boocli/blob/main/pictures/picture9.png)
-![](https://github.com/denybear/boocli/blob/main/pictures/picture10.png)
-
-## Volume -, Volume +
-Volume - and Volume + are available anytime, and are not BBT-dependant.  
-Volume is per track, by default it is 100%.  
-Pressing Volume - will decrease volume of 10%. Pressing Volume + increases volume of 10%.  
-* When volume is at 100%, Volume + pad is lit. You cannot go above.  
-![](https://github.com/denybear/boocli/blob/main/pictures/picture12.png)  
-  
-By default, volume is 100%; this is why at start of boocli, Volume + pads are lit.   
-![](https://github.com/denybear/boocli/blob/main/pictures/picture2.png)  
-  
-* When volume is at 0%, Volume - pad is lit. You cannot go below.  
-![](https://github.com/denybear/boocli/blob/main/pictures/picture11.png)
-
-
-# Bar functions
-Bars are only used for recording. This defines the number of bars the recording should be.  
-To set a number of bar, just press the corresponding pad (it will switch on to yellow). Top row corresponds to 1 to 8 bars, bottom row to 9 to 16 bars.   
-Below: record 4 bars:  
-![](https://github.com/denybear/boocli/blob/main/pictures/picture16.png)  
-  
-Below: record 14 bars:  
-![](https://github.com/denybear/boocli/blob/main/pictures/picture17.png)  
-
-To unset a number of bar, just press the pad once again, if should switch off.  
-If no bar number is set, then recording shall be stopped by pressing RECORD pad.  
-
+* Pressing PLAY starts the playing of the loaded midi file, using the sounds defined in the SF2 soundfont file (pad is lit).
+* Pressing PLAY again stops the playing (pad is unlit).
+* Pressing PLAY again rewinds the song is replays it, from the beginning (pad is lit again).
