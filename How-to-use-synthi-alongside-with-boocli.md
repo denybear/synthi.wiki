@@ -1,17 +1,26 @@
 This page explains how to use boocli with a Novation Launchpad Mini as UI device.  
 A video demonstration of boocli can be viewed here:  [Youtube boocli demo](https://youtu.be/AFizSj3k2YI)
+A video demonstration of synthi alongside boocli can be viewed here: [Youtube synthi demo](https://youtu.be/AFizSj3k2YI)
 
 # Key layout
-Key layout of boocli for my Novation Launchpad Mini is shown below. There are 3 main zones:  
-* tracks: 6 rows, each representing a track. Each "key" (well, pad) corresponds to a function that applies to the track
-* bars: 2 rows, indicating the number of bars to record. Each pad corresponding to a number of bar; as we have 16 pads, you can record upto 16 bars in that mode (and more if you don't use the bar mode)
-* time signature: 1 pad to change the time signature.
-* load: 1 pad to load the loops from disk.
-* save: 1 pad to save the loops to disk.  
+Key layout of synthi for my Novation Launchpad Mini is shown below.
+If you pay attention, you can note that this key layout comes in addition to boocli's key layout. This is absolutely normal as synthi is designed to work alongside boocli!
 
-![](https://github.com/denybear/boocli/blob/main/pictures/picture1.png)
+I have reduced the number of looping tracks supported by boocli from 6 to 4, in order to save 2 rows of pad for synthi. The outcome is below:
 
-# Led Layout
+There are 2 main zones:  
+* synthi: for the first 2 rows
+* boocli: last 6 rows. For more information on boocli UI and usage, go to [this page.](https://github.com/denybear/boocli/wiki/How-to-use-boocli)
+
+![](https://github.com/denybear/synthi/blob/main/pictures/Picture1.png)
+
+# 1st row of Led
+synthi's first row of led form a 8-bit number is used to specify the name of the midi file to be played.
+The 8-bit number is a binary number that can be very easily converted to an hexadecimal number ([here](https://en.wikipedia.org/wiki/Hexadecimal) to learn more about hex).
+synthi will load the midi file whose filename starts with the specified hexadecimal number.
+
+
+
 Led layout provides you with a visual feedback of boocli's execution. Color and dimming are important here.  
 As for colors:  
 * bar are colored in yellow
