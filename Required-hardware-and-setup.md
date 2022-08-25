@@ -2,21 +2,20 @@
 My own hardware is the following:
 
 * Raspberry PI : 3B headless
-* a groovebox for MIDI CLOCK (and great drums!): Novation Circuit
 * a launchpad connected to MIDI IN and MIDI OUT: Novation Launchpad Mini
 * a soundcard connected to audio IN and OUT: Alesis IO2
 
 Of course, any model of Raspberry greater or equal to 3B should work.
-Similarly, any USB soundcard will work; any groovebox, provided it has a MIDI CLOCK output; and any MIDI control surface, as long it is MIDI.
+Similarly, any USB soundcard will work; and any MIDI control surface, as long it is MIDI.
 
 Diagram of the setup:
 
-![](https://github.com/denybear/boocli/blob/main/pictures/picture20.png)
+![](https://github.com/denybear/synthi/blob/main/pictures/Picture2.png)
 
   
 For those who want to know what are the logical connections:
 
-![](https://github.com/denybear/boocli/blob/main/pictures/picture21.png)
+![](https://github.com/denybear/synthi/blob/main/pictures/Picture3.png)
 
 # Setup
 ## Installing OS and software
