@@ -44,7 +44,7 @@ As an example:
 * OFF represents 0, ON represents 1 : this forms binary number 1001
 * binary number 1001 has hexadecimal value of 9
 * therefore hex number which corresponds to 0110 is 09
-* synthi will load the SF2 soundfont whose filename starts with **09**. For example: soundfont/**09**_mysoundfont.sf2
+* synthi will load the SF2 soundfont whose filename starts with **09**. For example: soundfonts/**09**_mysoundfont.sf2
 
 
 ## Volume and BPM pads
