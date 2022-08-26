@@ -51,12 +51,12 @@ Do the following steps in order to install synthi on top of your boocli installa
 
 then add the following line at the end of the crontab table:  
 
-	@reboot sh /home/pi/synthiboocli.sh`  
+	@reboot sh /home/pi/synthiboocli.sh  
 
 remember to save (ctrl-O) and exit (ctrl-X).  
 In case you have installed boocli previously, remember to also remove the below line (as it is not valid anymore) :
 
-	@reboot sh /home/pi/boocli/boocli.sh`  
+	@reboot sh /home/pi/boocli/boocli.sh  
 
 
 6. Just to make sure you did not mess with crontab, check what you have done  
