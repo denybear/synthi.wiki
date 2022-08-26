@@ -78,7 +78,8 @@ LOAD button will actually load both files, ie. midi and SF2 soundfont file, so t
 
 # Adding more midi files and soundfont files
 ## Midi files
-Midi files can be added to ./songs directory
+Midi files can be added to ./songs directory.  
+
 Midi files shall be named with a unique file number as the 2 first letter of the filename; this file number is in hexadecimal, from 00 to FF. As an example:
 * 00_defaultsong.mid
 * 01-othersong.mid
@@ -89,7 +90,8 @@ Midi files shall be named with a unique file number as the 2 first letter of the
 Note that caps in the filenumber don't matter; Only the first 2 letters are taken into account; so filenumber can be followed by space ( ), hyphen (-), underscore (_) or anything you like to properly separate the filenumber from actual name.
 
 ## Soundfont files
-SF2 files can be added to ./soundfonts directory
+SF2 files can be added to ./soundfonts directory.  
+
 SF2 files shall be named with a unique file number as the 2 first letter of the filename; this file number is in hexadecimal, from 00 to 0F. As an example:
 * 00_defaultsoundfont.sf2
 * 01-othersoundfont.sf2
