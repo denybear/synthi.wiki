@@ -85,7 +85,7 @@ You can change the following to match your own setup:
 * **--period 64**: this value is the number of samples (or frames) per Jack callback. could be 16, 32, 64, 128, 256, 512, 1024, 2048, 4096. The lower it is, the better it is, as latency will be low. But if the value is too low, this will require too much hardware performance and might create XRUNs (leading to audible cracks in your loops). 64 works fine on my RPI 4B (with graphic UI and 64-bit PI OS), and my headless RPI 3B is also set to 64: almost no latency and it works quite well on either 32-bit or 64-bit PI OS.  
 
 I would recommend not to change the other parameters (other than the ones above).  
-Once this is done, you can reboot your headless PI, everything should work fine... but you may require editing boocli.cfg to match your midi devices; please see next section.  
+Once this is done, you can reboot your headless PI, everything should work fine... but you may require editing synthiboocli.cfg to match your midi devices; please see next section.  
   
 	sudo reboot now
 
