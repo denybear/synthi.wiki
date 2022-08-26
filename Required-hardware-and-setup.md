@@ -27,21 +27,25 @@ You can also do the software optimization as explained.
 ## Install synthi
 Do the following steps in order to install synthi on top of your boocli installation
 
-1. Create a synthi directory as well as songs and soudfonts under /home/pi  
+1. Install fluidsynth library
+
+		sudo apt install fluidsynth
+
+2. Create a synthi directory as well as songs and soudfonts under /home/pi  
 
 		mkdir synthi
 		mkdir songs
 		mkdir soundfonts
 
-2. Copy the file to your /home/pi folder
+3. Copy the file to your /home/pi folder
 * synthiboocli.sh
 
-3. Copy the files to your synthi folder:
+4. Copy the files to your synthi folder:
 * synthi.a
 * synthi.sh
 * synthi.cfg
 
-4. Define crontab to automatically run synthiboocli.sh at each boot  
+5. Define crontab to automatically run synthiboocli.sh at each boot  
 
 		crontab -e
 
@@ -50,8 +54,12 @@ then add the following line at the end of the crontab table:
 	@reboot sh /home/pi/synthiboocli.sh`  
 
 remember to save (ctrl-O) and exit (ctrl-X).  
+In case you have installed boocli previously, remember to also remove the below line (as it is not valid anymore) :
 
-5. Just to make sure you did not mess with crontab, check what you have done  
+	@reboot sh /home/pi/boocli/boocli.sh`  
+
+
+6. Just to make sure you did not mess with crontab, check what you have done  
 
 		crontab -l
 
