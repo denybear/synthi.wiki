@@ -27,6 +27,68 @@ You can also do the software optimization as explained.
 ## Install synthi
 Do the following steps in order to install synthi on top of your boocli installation
 
+1. Create a synthi directory as well as songs and soudfonts under /home/pi  
+
+		mkdir synthi
+		mkdir songs
+		mkdir soundfonts
+
+2. Copy the file to your /home/pi folder
+* synthiboocli.sh
+
+3. Copy the files to your synthi folder:
+* synthi.a
+* synthi.sh
+* synthi.cfg
+
+4. Define crontab to automatically run synthiboocli.sh at each boot  
+
+		crontab -e
+
+then add the following line at the end of the crontab table:  
+
+	@reboot sh /home/pi/synthiboocli.sh`  
+
+remember to save (ctrl-O) and exit (ctrl-X).  
+
+5. Just to make sure you did not mess with crontab, check what you have done  
+
+		crontab -l
+
+your line shoud be there.  
+
+## Changing synthiboocli.sh parameters to match your soundcard
+boocli.sh is launched at startup, and runs jackd2, a2jmidid and boocli.  
+But you need to configure jackd2 so it matches your hardware (your soundcard!).  
+Type:  
+
+	aplay -l
+
+then, from the list, locate your soundcard and note the number associated to it. In my case, this is #1:  
+
+	card 1: io2 [io|2], device 0: USB Audio [USB Audio]
+
+
+edit synthiboocli.sh to match your soundcard:  
+
+	cd /home/pi  
+	nano synthiboocli.sh
+
+focus on the line:  
+   
+	jackd --realtime --realtime-priority 70 --port-max 20 --silent -d alsa --device hw:1 --nperiods 3 --rate 48000 --period 64 &  
+
+You can change the following to match your own setup:  
+* **--port-max 20**: I have limited the number of jack ports to 20 to save memory. Increase if you require more ports.  
+* **--device hw:1**: instead of 1, put the card number retrieved from the `aplay -l`
+* **--rate 48000**: sample rate; although you can change it, I would recommend to keep it to that value
+* **--period 64**: this value is the number of samples (or frames) per Jack callback. could be 16, 32, 64, 128, 256, 512, 1024, 2048, 4096. The lower it is, the better it is, as latency will be low. But if the value is too low, this will require too much hardware performance and might create XRUNs (leading to audible cracks in your loops). 64 works fine on my RPI 4B (with graphic UI and 64-bit PI OS), and my headless RPI 3B is also set to 64: almost no latency and it works quite well on either 32-bit or 64-bit PI OS.  
+
+I would recommend not to change the other parameters (other than the ones above).  
+Once this is done, you can reboot your headless PI, everything should work fine... but you may require editing boocli.cfg to match your midi devices; please see next section.  
+  
+	sudo reboot now
+
 
 ## Non-headless installation
 Of course, if you don't want an headless install, boocli and synthi work fine as well.  
