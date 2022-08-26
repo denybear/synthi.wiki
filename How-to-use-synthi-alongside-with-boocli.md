@@ -2,7 +2,7 @@ This page explains how to use boocli with a Novation Launchpad Mini as UI device
 A video demonstration of boocli can be viewed here:  [Youtube boocli demo](https://youtu.be/AFizSj3k2YI)
 A video demonstration of synthi alongside boocli can be viewed here: [Youtube synthi demo](https://youtu.be/AFizSj3k2YI)
 
-# Key layout
+# Keypad layout
 Key layout of synthi for my Novation Launchpad Mini is shown below.
 If you pay attention, you can note that this key layout comes in addition to boocli's key layout. This is absolutely normal as synthi is designed to work alongside boocli!
 
@@ -74,3 +74,29 @@ LOAD button will actually load both files, ie. midi and SF2 soundfont file, so t
 * Pressing PLAY starts the playing of the loaded midi file, using the sounds defined in the loaded SF2 soundfont file (pad is lit).
 * Pressing PLAY again stops the playing (pad is unlit).
 * Pressing PLAY again rewinds the song is replays it, from the beginning (pad is lit again).
+
+
+# Adding more midi files and soundfont files
+## Midi files
+Midi files can be added to ./songs directory
+Midi files shall be named with a unique file number as the 2 first letter of the filename; this file number is in hexadecimal, from 00 to FF. As an example:
+* 00_defaultsong.mid
+* 01-othersong.mid
+* fd othersong.mid
+* FEanothersong.mid
+* ff_lastsong.mid
+
+Note that caps in the filenumber don't matter; Only the first 2 letters are taken into account; so filenumber can be followed by space ( ), hyphen (-), underscore (_) or anything you like to properly separate the filenumber from actual name.
+
+## Soundfont files
+SF2 files can be added to ./soundfonts directory
+SF2 files shall be named with a unique file number as the 2 first letter of the filename; this file number is in hexadecimal, from 00 to 0F. As an example:
+* 00_defaultsoundfont.sf2
+* 01-othersoundfont.sf2
+* 0a othersoundfont.sf2
+* 0Eanothersoundfont.sf2
+* 0f_lastsoundfont.sf2
+
+Note that caps in the filenumber don't matter; Only the first 2 letters are taken into account; so filenumber can be followed by space ( ), hyphen (-), underscore (_) or anything you like to properly separate the filenumber from actual name.
+
+
