@@ -31,6 +31,18 @@ Do the following steps in order to install synthi on top of your boocli installa
 
 		sudo apt install fluidsynth
 
+
+After install, it may be that fluidsynth is not the right version (< 2.2.0). This is bad as synthi requires fluidsynth > 2.2.0
+If this is the case, get the latest stable version of fluidsynth from [Github](https://github.com/FluidSynth/fluidsynth).
+Then, follow [instructions](https://github.com/FluidSynth/fluidsynth/wiki/BuildingWithCMake#common-tips-for-compiling-from-source) to compile from source. Basically it is:
+
+		cd fluidsynth-x.y.z/
+		mkdir build
+		cd build
+		cmake ..
+		make install
+
+
 2. Create a synthi directory as well as songs and soudfonts under /home/pi  
 
 		mkdir synthi
