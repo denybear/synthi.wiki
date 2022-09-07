@@ -111,7 +111,6 @@ You can change the following to match your own setup:
 
 
 
-
 The issue with the above is that audio hardware device number changes at each boot, making the audio soundcard not recognized at times. To avoid this, you can use hardware name instead of hardware number (retrieved from from the `aplay -l`) for the `--device hw:` option. Below is an example with my io2 soundcard; this works all the time:  
    
 	jackd --realtime --realtime-priority 70 --port-max 30 --silent -d alsa --device hw:io2 --nperiods 3 --rate 48000 --period 128 &  
