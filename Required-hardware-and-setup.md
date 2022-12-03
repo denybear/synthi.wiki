@@ -43,10 +43,12 @@ Then, follow [instructions](https://github.com/FluidSynth/fluidsynth/wiki/Buildi
 		make install
 
 While doing cmake .. you may get an error saying that glib-2.0 and gthread-2.0 are not intalled. In this case, you need to do an extra step before cmake .. :
+
 		sudo apt install libgtk2.0-dev
 		cmake ..
 
 If you get an error because you don't have sufficient priviledges to do make install then use sudo:
+
 		sudo make install
 
 2. Create a synthi directory as well as songs and soudfonts under /home/pi  
