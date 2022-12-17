@@ -1,6 +1,6 @@
 This page explains how to use boocli with a Novation Launchpad Mini as UI device.  
 A video demonstration of boocli can be viewed here:  [Youtube boocli demo](https://youtu.be/AFizSj3k2YI)
-A video demonstration of synthi alongside boocli can be viewed here: [Youtube synthi demo](https://youtu.be/AFizSj3k2YI)
+A video demonstration of synthi alongside boocli can be viewed here: [Youtube synthi demo](https://youtu.be/XQnmwRFOv_U)
 
 # Keypad layout
 Key layout of synthi for my Novation Launchpad Mini is shown below.
