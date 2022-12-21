@@ -23,3 +23,11 @@ pad LED controls for beat button are also defined in *.cfg file, but are not imp
 In this example, beat button is located on button H of my novation launchpad, at bottom right corner.
 
 # GPIO
+* Switch is connected to GP26
+* Optional LED is connected to GP19
+
+Note that electronics is based on "pull-up" of switch GPIO pin, ie. when the switch is not active (that is open), GPIO is considered as UP. When switch is active, GPIO pin is brought DOWN by connecting to the ground via the closed switch. 
+
+This design avoids sending voltage to pico GPIO pins, saving extra resistors (which would be required to limit current in case we would input voltage to pico pins).  
+
+Electronic diagram is as below:
