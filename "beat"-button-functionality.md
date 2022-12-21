@@ -23,6 +23,7 @@ pad LED controls for beat button are also defined in *.cfg file, but are not imp
 In this example, beat button is located on button H of my novation launchpad, at bottom right corner.
 
 # GPIO
+## Hardware
 The "beat" button can also be connected to raspberry pi via GPIO. Currently defined:  
 
 * Switch is connected to GP26 (and to ground GND on pin 39)
@@ -39,3 +40,7 @@ Electronic diagram is as below. PIN 1 of raspi gpio is at top-left, PIN 40 at bo
 This is inspired from my other project [midibeat](https://github.com/denybear/midibeat/wiki/Hardware-requirements).
 
 ![](https://github.com/denybear/synthi/blob/main/pictures/synthi%20beat%20button%20gpio.png)
+
+## Software
+As GPIO management requires pigpio library/deamon, you might be required to install it:
+`sudo apt install pigpio`
