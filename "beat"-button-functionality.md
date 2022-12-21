@@ -23,10 +23,12 @@ pad LED controls for beat button are also defined in *.cfg file, but are not imp
 In this example, beat button is located on button H of my novation launchpad, at bottom right corner.
 
 # GPIO
+The "beat" button can also be connected to raspberry pi via GPIO. Currently defined:  
+
 * Switch is connected to GP26 (and to ground GND on pin 39)
 * Optional LED + 220 Ohm resistor is connected to GP19 (and to ground GND on pin 39)  
 
-Note that GPIO number is NOT pin number. To change GPIO number, modify types.h, circa line 27.  
+Note that GPIO number is NOT pin number. To change GPIO number, modify `types.h`, circa line 27.   
 
 
 Note that electronics is based on "pull-up" of switch GPIO pin, ie. when the switch is not active (that is open), GPIO is considered as UP. When switch is active, GPIO pin is brought DOWN by connecting to the ground via the closed switch. 
