@@ -24,10 +24,12 @@ In this example, beat button is located on button H of my novation launchpad, at
 
 # GPIO
 * Switch is connected to GP26
-* Optional LED is connected to GP19
+* Optional LED is connected to GP19 (led + 220 Ohm resistor)
 
 Note that electronics is based on "pull-up" of switch GPIO pin, ie. when the switch is not active (that is open), GPIO is considered as UP. When switch is active, GPIO pin is brought DOWN by connecting to the ground via the closed switch. 
 
 This design avoids sending voltage to pico GPIO pins, saving extra resistors (which would be required to limit current in case we would input voltage to pico pins).  
 
-Electronic diagram is as below:
+Electronic diagram is as below. PIN 1 of raspi gpio is at top-left, PIN 40 at bottom-right
+
+![](https://github.com/denybear/synthi/blob/main/pictures/synthi%20beat%20button%20gpio.png)
