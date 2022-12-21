@@ -23,13 +23,14 @@ pad LED controls for beat button are also defined in *.cfg file, but are not imp
 In this example, beat button is located on button H of my novation launchpad, at bottom right corner.
 
 # GPIO
-* Switch is connected to GP26
-* Optional LED is connected to GP19 (led + 220 Ohm resistor)
+* Switch is connected to GP26 (and to ground GND on pin 39)
+* Optional LED + 220 Ohm resistor is connected to GP19 (and to ground GND on pin 39)
 
 Note that electronics is based on "pull-up" of switch GPIO pin, ie. when the switch is not active (that is open), GPIO is considered as UP. When switch is active, GPIO pin is brought DOWN by connecting to the ground via the closed switch. 
 
 This design avoids sending voltage to pico GPIO pins, saving extra resistors (which would be required to limit current in case we would input voltage to pico pins).  
 
-Electronic diagram is as below. PIN 1 of raspi gpio is at top-left, PIN 40 at bottom-right
+Electronic diagram is as below. PIN 1 of raspi gpio is at top-left, PIN 40 at bottom-right.
+This is inspired from my other project [midibeat](https://github.com/denybear/midibeat/wiki/Hardware-requirements).
 
 ![](https://github.com/denybear/synthi/blob/main/pictures/synthi%20beat%20button%20gpio.png)
