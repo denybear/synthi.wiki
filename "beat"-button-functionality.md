@@ -7,6 +7,19 @@ Purpose of the "beat" button is to adjust rhythm of the song by pressing a butto
 When button is untouched, rhythm stays at its current pace. So doing slight tappings at selected times allows synthi file playing to follow a live band and to be used as a backtracking engine.  
 
 # MIDI
-The "beat" button is defined in the *.cfg file.
+The "beat" button is defined in the *.cfg file. checkout for beat in this section of cfg file:  
+
+```
+controls  = ({
+	voldown	= (0x90, 0x14);
+	volup	= (0x90, 0x15);
+	bpmdown	= (0x90, 0x16);
+	bpmup	= (0x90, 0x17);
+	beat    = (0x90, 0x78);
+});
+```
+
+pad LED controls for beat button are also defined in *.cfg file, but are not implemented at this time.  
+In this example, beat button is located on button H of my novation launchpad, at bottom right corner.
 
 # GPIO
