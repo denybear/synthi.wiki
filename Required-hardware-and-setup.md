@@ -57,6 +57,9 @@ If you get an error because you don't have sufficient priviledges to do make ins
 		mkdir songs
 		mkdir soundfonts
 
+****songs**** directory will hold your midi songs. ****soundfonts**** directory will hold your soundfonts.        
+In order for syntwo to work, you need AT LEAST to have 1 midi file in songs directory, called 00*, and 1 sf2 file in soundfonts directory, called 00*.    
+
 3. Copy the file to your /home/pi folder
 * synthiboocli.sh
 
