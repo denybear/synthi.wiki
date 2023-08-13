@@ -116,8 +116,8 @@ focus on the line:
 
 You can change the following to match your own setup:  
 * **--port-max 30**: I have limited the number of jack ports to 30 to save memory. Increase if you require more ports.  
-* **--device hw:1**: instead of 1, put the card number retrieved from the `aplay -l`
-* **--rate 48000**: sample rate; although you can change it, I would recommend to keep it to that value
+* **--device hw:1**: instead of 1, put the card number retrieved from the `aplay -l`; you can also put your hardware's name here, such as: hw:io2
+* **--rate 48000**: sample rate; if sound is lagging, reduce to 24000
 * **--period 128**: this value is the number of samples (or frames) per Jack callback. could be 16, 32, 64, 128, 256, 512, 1024, 2048, 4096. The lower it is, the better it is, as latency will be low. But if the value is too low, this will require too much hardware performance and might create XRUNs (leading to audible cracks in your loops). 64 works fine on my RPI 4B (with graphic UI and 64-bit PI OS), and my headless RPI 3B is set to 128: while 64 is enough for boocli alone, boocli+synthi create more XRUNs so 128 is a good value for 64-bit PI OS.  
 
 
